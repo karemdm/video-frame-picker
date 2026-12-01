@@ -24,7 +24,7 @@ Captured from public live webcam streams on YouTube:
 - Shinjuku crossing, Tokyo: https://www.youtube.com/watch?v=6dp-bvQ7RWo
 
 People appear in public spaces and are not identifiable at this resolution. The files are included only to
-demonstrate the tools. If you appear in them and want them removed, contact the repository owner.
+demonstrate the tools. If you appear in them and want them removed, please open an issue.
 
 ## Notes
 
