@@ -122,6 +122,13 @@ A status line shows each save, e.g. `Saved output_img0.jpg (1 saved)`.
 | `Space`, `Enter` / **Save** | copy image to the output folder and go to the next one |
 | **Open Image Folder** | choose another folder |
 
+## Code structure
+
+Both scripts are single-file Tkinter applications with pure helper functions (unit-testable without a display) and one window class.
+
+- `video_frame_picker.py`: `VideoPlayer` owns the `cv2.VideoCapture`, the preview and the scrollbar. Seeking goes through `goto()` (clamped by `clamp_frame()`), the preview size comes from `fit_size()`, and saving uses `frame_filename()`, `unique_path()` and `save_frame_jpg()`. `find_real_end()` and `extend_total()` correct the frame count when the container reports it wrongly. `parse_steps()` / `parse_args()` / `main()` handle the command line.
+- `image_picker.py`: `ImageViewer` shows one image at a time. `list_images()` + `natural_key()` build the sorted list, `load_preview()` letterboxes and applies the EXIF orientation, and `output_name()` / `unique_name()` choose the name of each copy. `SKIP = 10` is the jump of Next 10 / Back 10.
+
 ## Preview
 
 The video preview is sized for each opened video (aspect ratio kept, fitted to the screen). `image_picker.py` shows images in a fixed 600x400 area, letterboxed to keep their aspect ratio, with the EXIF orientation applied (phone photos are not shown sideways); the copied file is never modified. A file that cannot be previewed is named on screen with the reason, and you can keep browsing.
