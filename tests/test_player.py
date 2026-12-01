@@ -64,16 +64,15 @@ class PlayerTest(unittest.TestCase):
 
     def setUp(self):
         self.out = tempfile.TemporaryDirectory()
+        self.addCleanup(self.out.cleanup)
         with mock.patch.object(tk.Tk, "mainloop"):
             self.player = vfp.VideoPlayer(self.clip, "clip.avi", self.out.name, (4, 10, 20))
+        # release the capture even when the rest of setUp fails, so the clip can be deleted
+        self.addCleanup(self.player.root.destroy)
+        self.addCleanup(self.player.cap.release)
         show_offscreen(self.player.root)  # key and wheel events need a mapped window with focus
         self.player.root.focus_force()
         self.player.root.update()
-
-    def tearDown(self):
-        self.player.cap.release()
-        self.player.root.destroy()
-        self.out.cleanup()
 
     def saved(self):
         return sorted(os.listdir(self.out.name))
